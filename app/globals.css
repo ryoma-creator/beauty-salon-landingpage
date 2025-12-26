@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font Awesome */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
+
+/* Fancybox */
+@import url("https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css");
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html,
+  body {
+    @apply m-0 p-0 text-xs md-custom:text-[15px] font-sans;
+    font-family: 'Noto Sans JP', 'ヒラギノ丸ゴ Pro', 'Hiragino Maru Gothic Pro', 'メイリオ', Meiryo, Osaka, 'ＭＳ Ｐゴシック', 'MS PGothic', sans-serif;
+    @apply bg-background text-gray-800 leading-[2] overflow-x-hidden;
+    -webkit-text-size-adjust: none;
+  }
+
+  figure {
+    @apply m-0;
+  }
+
+  dd {
+    @apply m-0;
+  }
+
+  nav,
+  ul,
+  li,
+  ol {
+    @apply m-0 p-0;
+  }
+
+  nav ul {
+    @apply list-none;
+  }
+
+  table {
+    @apply border-collapse;
+  }
+
+  img {
+    @apply border-none max-w-full h-auto align-middle;
+  }
+
+  video {
+    @apply max-w-full;
+  }
+
+  iframe {
+    @apply w-full;
+  }
+
+  input {
+    @apply text-base;
+  }
+
+  section > ol,
+  section > ul {
+    @apply ml-8;
+  }
+
+  section:not(:first-child) {
+    @apply mt-16;
+  }
+
+  a {
+    @apply text-inherit transition-all duration-300;
+  }
+
+  a:hover {
+    @apply brightness-110 no-underline;
+  }
+
+  /* Font Awesome アイコンの表示を確保 */
+  i[class*="fa-"] {
+    @apply inline-block;
+    font-style: normal;
+    font-variant: normal;
+    text-rendering: auto;
+    line-height: 1;
+  }
+
+  /* Solid icons */
+  .fa-solid {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+  }
+
+  /* Brand icons */
+  .fa-brands {
+    font-family: "Font Awesome 6 Brands";
+    font-weight: 400;
+  }
+
+  nav,
+  h2 {
+    font-family: 'Jost', 'Noto Sans JP', sans-serif;
+    @apply tracking-wider font-normal;
+  }
+}
+
+@layer components {
+  .container-grid {
+    @apply grid grid-rows-[auto_1fr] min-h-screen min-h-dvh;
+  }
+
+  .box1 {
+    @apply bg-black/50 text-white px-4 md:px-8 py-4 rounded-[10px];
+  }
+
+  .btn {
+    @apply appearance-none border-none cursor-pointer bg-primary text-primary-inverse px-6 py-3 rounded-md transition-all duration-300 text-base;
+  }
+
+  .btn:hover {
+    filter: brightness(1.2);
+  }
+
+  /* Masonryレイアウトの調整 */
+  .masonry-grid {
+    column-fill: balance;
+  }
+
+  /* テーブルのスタイル */
+  .ta1 {
+    @apply table-fixed border-t border-white/30;
+  }
+
+  .ta1 th {
+    @apply p-4 text-left break-all;
+  }
+
+  .ta1 td {
+    @apply p-4 break-all;
+  }
+
+  .ta1 tr {
+    @apply border-b border-white/30;
+  }
+}
+
+@keyframes animation1 {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: 0px;
+  }
+}
+
+@keyframes opa1 {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
