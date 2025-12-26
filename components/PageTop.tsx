@@ -26,7 +26,7 @@ export default function PageTop() {
       <a
         href="#"
         onClick={scrollToTop}
-        className="block no-underline text-center z-[99] animate-[opa1_1s_0.4s_both] fixed right-5 bottom-5 text-white text-2xl bg-black/20 w-[60px] leading-[60px] rounded-full"
+        className="block no-underline text-center z-[50] animate-[opa1_1s_0.4s_both] fixed right-5 bottom-5 text-white text-2xl bg-black/20 w-[60px] leading-[60px] rounded-full"
       >
         <i className="fas fa-angle-double-up"></i>
       </a>

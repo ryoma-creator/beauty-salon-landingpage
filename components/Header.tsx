@@ -1,28 +1,35 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageToggle from "./LanguageToggle";
 
 interface NavItem {
   href: string;
-  icon: string;
   labelKey: string;
 }
 
 const navItems: NavItem[] = [
-  { href: "/", icon: "fa-house", labelKey: "home" },
-  { href: "/buy", icon: "fa-shopping-cart", labelKey: "buy" },
+  { href: "#problems", labelKey: "problems" },
+  { href: "#reasons", labelKey: "reasons" },
+  { href: "#voice", labelKey: "voice" },
+  { href: "#menu", labelKey: "services" },
+  { href: "#staff", labelKey: "gallery" },
+  { href: "#access", labelKey: "reservation" },
 ];
 
-export default function Header() {
-  const { locale, setLocale, t } = useLanguage();
+interface HeaderProps {
+  onMenuToggle?: (isOpen: boolean) => void;
+}
+
+export default function Header({ onMenuToggle }: HeaderProps) {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 900);
+      setIsMobile(window.innerWidth <= 768);
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -30,58 +37,97 @@ export default function Header() {
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isMobile && !isOpen) {
-      e.preventDefault();
-      setIsOpen(true);
-    } else {
-      setIsOpen(false);
+    e.preventDefault();
+    const href = e.currentTarget.getAttribute('href');
+    
+    setIsOpen(false);
+    
+    // スムーズスクロール
+    if (href && href.startsWith('#')) {
+      const targetId = href.substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        // ヘッダーの高さを考慮してスクロール
+        const headerHeight = 70;
+        const targetPosition = targetElement.offsetTop - headerHeight;
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+      }
     }
   };
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (!target.closest("header")) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
-  }, []);
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setIsOpen(false);
+  };
 
   return (
-    <header
-      className={`group fixed left-0 top-0 w-10 xs:w-[60px] overflow-hidden transition-all duration-[600ms] ease-in-out z-[1000] flex flex-col border-r border-white/30 bg-[#8b6f7d]/95 backdrop-blur-sm ${
-        isOpen ? "xs:w-[200px] w-[200px]" : ""
-      } hover:xs:w-[200px]`}
-    >
-      <h1 className="m-0 flex justify-center items-center p-2 xs:p-3">
-        <Link href="/" className="block">
-          <i className="fa-solid fa-spa text-white text-2xl xs:text-3xl"></i>
-        </Link>
-      </h1>
+    <header className="fixed top-0 left-0 right-0 z-[1000] bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex items-center justify-between h-16 md:h-20">
+          {/* ロゴ */}
+          <a 
+            href="#top" 
+            className="flex items-center gap-2 text-gray-800 no-underline hover:opacity-80 transition-opacity"
+            onClick={handleLogoClick}
+          >
+            <i className="fa-solid fa-spa text-2xl md:text-3xl text-[#8b6f7d]"></i>
+            <span className="text-lg md:text-xl font-light">HAIR SALON</span>
+          </a>
 
-      <nav>
-        <ul className="border-b border-white/30">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link
+          {/* デスクトップナビゲーション */}
+          <nav className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
                 href={item.href}
                 onClick={handleLinkClick}
-                className="flex items-center h-10 xs:h-[60px] border-t border-white/30 text-white no-underline whitespace-nowrap hover:bg-white/15 transition-colors"
-                title={t.menu[item.labelKey as keyof typeof t.menu]}
+                className="text-gray-700 no-underline hover:text-[#8b6f7d] transition-colors text-base font-light"
               >
-                <div className="w-10 xs:w-[60px] flex items-center justify-center shrink-0">
-                  <i className={`fa-solid ${item.icon} text-base xs:text-lg text-white`}></i>
-                </div>
-                <span className="ml-2 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {t.menu[item.labelKey as keyof typeof t.menu]}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+                {t.menu[item.labelKey as keyof typeof t.menu]}
+              </a>
+            ))}
+          </nav>
+
+          {/* モバイル: 言語切替 + ハンバーガーメニュー */}
+          <div className="md:hidden flex items-center gap-2">
+            <LanguageToggle />
+            <button
+              className="text-gray-700 p-2"
+              onClick={() => {
+                const newState = !isOpen;
+                setIsOpen(newState);
+                onMenuToggle?.(newState);
+              }}
+              aria-label="メニュー"
+            >
+              <i className={`fa-solid ${isOpen ? 'fa-times' : 'fa-bars'} text-xl`}></i>
+            </button>
+          </div>
+        </div>
+
+        {/* モバイルメニュー */}
+        {isMobile && isOpen && (
+          <nav className="md:hidden pb-4 border-t border-gray-200 mt-2">
+            <ul className="flex flex-col gap-2 pt-4">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={handleLinkClick}
+                    className="block text-gray-700 no-underline hover:text-[#8b6f7d] transition-colors py-2 px-4"
+                  >
+                    {t.menu[item.labelKey as keyof typeof t.menu]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
     </header>
   );
 }

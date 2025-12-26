@@ -5,12 +5,20 @@ export const translations = {
     // メニュー
     menu: {
       home: 'HOME',
-      buy: '購入',
+      problems: 'お悩み',
+      reasons: '選ばれる理由',
+      voice: 'お客様の声',
+      services: 'メニュー',
+      gallery: 'スタイリスト',
+      reservation: '予約',
     },
     // ホームページ
     home: {
       announcement: '2025年1月 新春キャンペーン実施中！',
       more: 'More',
+      heroTitle: '髪が整うと、気持ちまで軽くなる。',
+      heroSubtitle: '丁寧なカウンセリングで、あなたに似合うスタイルをご提案します。',
+      ctaButton: 'WEB予約（フォームを開く）',
     },
     // サービスページ
     services: {
@@ -36,10 +44,16 @@ export const translations = {
         treatment: '¥3,000〜',
       },
     },
+    // スタイリスト
+    stylists: {
+      title: 'スタイリスト紹介',
+      topStylist: 'トップスタイリスト',
+    },
     // ギャラリーページ
     gallery: {
-      title: 'スタイルギャラリー',
+      title: 'スタイリスト',
       description: '当サロンで施術させていただいたスタイルの一部をご紹介いたします。\nお客様一人ひとりに合わせた、オーダーメイドのヘアスタイルをご提案いたします。',
+      styleExamples: '施術例',
       captions: {
         1: 'ショートヘア（前髪あり）',
         2: 'ショートヘア（前髪なし）',
@@ -58,6 +72,9 @@ export const translations = {
       title: '予約',
       description: 'ご予約・お問い合わせは、以下のフォームよりお願いいたします。\nお電話でのご予約も承っております。03-1234-5678',
       formTitle: '予約フォーム',
+      demoNote: '※デモ用フォームです。送信内容は実際の予約ではありません。',
+      formDescription: '下のボタンから予約フォームを開いてください。',
+      ctaButton: 'WEB予約（フォームを開く）',
       name: 'お名前',
       phone: '電話番号',
       email: 'メールアドレス',
@@ -112,12 +129,20 @@ export const translations = {
     // メニュー
     menu: {
       home: 'HOME',
-      buy: 'Buy',
+      problems: 'Concerns',
+      reasons: 'Why Us',
+      voice: 'Reviews',
+      services: 'Menu',
+      gallery: 'Stylist',
+      reservation: 'Reservation',
     },
     // ホームページ
     home: {
       announcement: 'New Year Campaign January 2025!',
       more: 'More',
+      heroTitle: 'When your hair is styled, your mood lightens.',
+      heroSubtitle: 'We offer careful consultation to propose a style that suits you.',
+      ctaButton: 'Book Online (Open Form)',
     },
     // サービスページ
     services: {
@@ -143,10 +168,16 @@ export const translations = {
         treatment: '$50〜',
       },
     },
+    // スタイリスト
+    stylists: {
+      title: 'Our Stylists',
+      topStylist: 'Top Stylist',
+    },
     // ギャラリーページ
     gallery: {
-      title: 'Style Gallery',
+      title: 'Stylist',
       description: 'Here are some of the styles we have created at our salon.\nWe offer bespoke hairstyles tailored to each client.',
+      styleExamples: 'Style Examples',
       captions: {
         1: 'Short Hair (with bangs)',
         2: 'Short Hair (no bangs)',
@@ -165,6 +196,9 @@ export const translations = {
       title: 'Reservation',
       description: 'Please use the form below to make a reservation or contact us.\nYou can also call us at 212-123-4567',
       formTitle: 'Reservation Form',
+      demoNote: '※This is a demo form. Submissions are not actual reservations.',
+      formDescription: 'Open the reservation form from the button below.',
+      ctaButton: 'Open Reservation Form',
       name: 'Name',
       phone: 'Phone Number',
       email: 'Email Address',
